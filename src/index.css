@@ -1,0 +1,419 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0e0f11;
+  font-family: 'Inter', 'General Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Animated mesh background (hero) ---------- */
+.mesh-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38% 42% at 18% 22%, rgba(230, 126, 34, 0.16) 0%, transparent 60%),
+    radial-gradient(32% 38% at 82% 14%, rgba(212, 160, 23, 0.12) 0%, transparent 60%),
+    radial-gradient(45% 50% at 70% 78%, rgba(139, 168, 136, 0.1) 0%, transparent 62%),
+    #0e0f11;
+  animation: mesh-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-drift {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 0%;
+  }
+  100% {
+    background-position: 6% 4%, -8% 6%, 4% -6%;
+  }
+}
+
+/* ---------- Fine grid texture ---------- */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(250, 248, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 248, 244, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.grid-texture-light {
+  background-image:
+    linear-gradient(to right, rgba(14, 15, 17, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 15, 17, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- Status pulse ---------- */
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.4;
+  animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* ---------- Scroll indicator ---------- */
+@keyframes scroll-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.scroll-drop {
+  animation: scroll-drop 1.8s ease-in-out infinite;
+}
+
+/* ---------- Floating blobs ---------- */
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(14px, -18px) rotate(6deg); }
+}
+
+@keyframes float-slower {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-16px, 14px) rotate(-5deg); }
+}
+
+.float-a {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.float-b {
+  animation: float-slower 12s ease-in-out infinite;
+}
+
+/* ---------- Portrait breathing + orbit (hero) ---------- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.breathe {
+  animation: breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit-spin {
+  animation: orbit-spin 36s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.orbit-spin-reverse {
+  animation: orbit-spin-reverse 48s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes particle-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(6px, -10px); opacity: 1; }
+}
+
+.particle-drift {
+  animation: particle-drift 5s ease-in-out infinite;
+}
+
+@keyframes line-drift {
+  0% { transform: translateX(-4%); opacity: 0.4; }
+  50% { transform: translateX(4%); opacity: 0.9; }
+  100% { transform: translateX(-4%); opacity: 0.4; }
+}
+
+.line-drift {
+  animation: line-drift 10s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes scan-line {
+  0% { top: 8%; opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { top: 92%; opacity: 0; }
+}
+
+.scan-line {
+  animation: scan-line 8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(230,126,34,0.35), transparent);
+}
+
+/* ---------- name gradient — slow, non-bouncing ---------- */
+@keyframes name-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.name-gradient {
+  background-size: 220% 220%;
+  animation: name-gradient 8s ease-in-out infinite;
+}
+
+/* ---------- badge glow ---------- */
+@keyframes badge-dot-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 168, 136, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(139, 168, 136, 0); }
+}
+
+.badge-dot-glow {
+  animation: badge-dot-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes badge-border-sheen {
+  0% { background-position: -120% 0; }
+  100% { background-position: 220% 0; }
+}
+
+.badge-border-sheen {
+  background: linear-gradient(100deg, transparent 40%, rgba(139, 111, 224, 0.35) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: badge-border-sheen 5s linear infinite;
+}
+
+/* ---------- decorative code snippet ---------- */
+@keyframes blink-cursor {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+/* ---------- floating particles: varied slow durations ---------- */
+@keyframes particle-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.25; }
+  50% { transform: translate(8px, -14px); opacity: 0.7; }
+}
+@keyframes particle-12 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(-12px, 10px); opacity: 0.6; }
+}
+@keyframes particle-15 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  50% { transform: translate(10px, 12px); opacity: 0.65; }
+}
+@keyframes particle-20 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(-8px, -10px); opacity: 0.55; }
+}
+
+.particle-8 { animation: particle-8 8s ease-in-out infinite; }
+.particle-12 { animation: particle-12 12s ease-in-out infinite; }
+.particle-15 { animation: particle-15 15s ease-in-out infinite; }
+.particle-20 { animation: particle-20 20s ease-in-out infinite; }
+
+/* ---------- circuit line traveling dot ---------- */
+@keyframes travel-dot {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.travel-dot {
+  offset-rotate: 0deg;
+  animation: travel-dot 6s ease-in-out infinite;
+}
+
+/* ---------- data pulse traveling along static grid lines ---------- */
+@keyframes grid-pulse {
+  0% { stroke-dashoffset: 240; opacity: 0; }
+  10% { opacity: 0.8; }
+  85% { opacity: 0.8; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.grid-pulse {
+  stroke-dasharray: 40 200;
+  animation: grid-pulse 5s ease-in-out infinite;
+}
+
+/* ---------- respect reduced motion globally for the new Hero effects ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .particle-8, .particle-12, .particle-15, .particle-20,
+  .name-gradient, .badge-dot-glow, .badge-border-sheen,
+  .blink-cursor, .travel-dot, .grid-pulse, .scan-line {
+    animation: none !important;
+  }
+}
+
+/* ---------- cursor spark (site-wide) ---------- */
+.cursor-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 60;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(230,126,34,0.16), rgba(212,160,23,0.07) 55%, transparent 75%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* ---------- shine sweep on hover (buttons / arrows) ---------- */
+.shine-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.shine-hover:hover::after {
+  left: 130%;
+}
+
+/* ---------- animated divider dot ---------- */
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.6); opacity: 1; }
+}
+
+.divider-dot {
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------- ambient site-wide floating particles ---------- */
+@keyframes ambient-drift {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translate(var(--dx, 20px), var(--dy, -40px)); opacity: 0; }
+}
+
+.ambient-particle {
+  position: absolute;
+  border-radius: 999px;
+  animation: ambient-drift var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hero-name-gradient .word-inner {
+  background: linear-gradient(100deg, #E67E22 0%, #D4A017 45%, #8BA888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.draw-path {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: draw 3.2s ease forwards 0.3s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-primary-button {
+  position: relative;
+  z-index: 30;
+
+  background: linear-gradient(
+    135deg,
+    #e67e22 0%,
+    #f39c3d 50%,
+    #d4a017 100%
+  );
+
+  border: 1px solid rgba(230, 126, 34, 0.6);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 30px rgba(230, 126, 34, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 40px rgba(230, 126, 34, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  border-color: rgba(255, 174, 80, 0.9);
+}
